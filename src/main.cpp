@@ -1,9 +1,18 @@
 #include <Geode/Geode.hpp>
+#include <Geode/ui/Notification.hpp>
 #include <Geode/modify/PauseLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/OptionsLayer.hpp>
 
 using namespace geode::prelude;
+
+namespace {
+	void showLockInEnabledNotification() {
+		if (auto notif = geode::Notification::create("Lock In enabled", geode::NotificationIcon::Info)) {
+			notif->show();
+		}
+	}
+}
 
 class $modify(MyPauseLayer, PauseLayer) {
 	struct Fields {
@@ -107,6 +116,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 
 	void onQuit(CCObject* sender) {
 		if (Mod::get()->getSettingValue<bool>("mod-on")) {
+			showLockInEnabledNotification();
 			return;
 		} else {
 			PauseLayer::onQuit(sender);
@@ -115,6 +125,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 
 	void onRestartFull(CCObject* sender) {
 		if (Mod::get()->getSettingValue<bool>("mod-on")) {
+			showLockInEnabledNotification();
 			return;
 		} else {
 			PauseLayer::onRestartFull(sender);
@@ -123,6 +134,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 
 	void onRestart(CCObject* sender) {
 		if (Mod::get()->getSettingValue<bool>("mod-on") && Mod::get()->getSettingValue<bool>("disable-restart")) {
+			showLockInEnabledNotification();
 			return;
 		} else {
 			PauseLayer::onRestart(sender);
@@ -131,6 +143,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 
 	void onPracticeMode(CCObject* sender) {
 		if (Mod::get()->getSettingValue<bool>("mod-on")) {
+			showLockInEnabledNotification();
 			return;
 		} else {
 			PauseLayer::onPracticeMode(sender);
@@ -168,6 +181,7 @@ class $modify(MyPlayLayer, PlayLayer) {
 class $modify(MyOptionsLayer, OptionsLayer) {
 	void onOptions(CCObject* sender) {
 		if (Mod::get()->getSettingValue<bool>("mod-on") && Mod::get()->getSettingValue<bool>("options-disabled")) {
+			showLockInEnabledNotification();
 			return;
 		} else {
 			OptionsLayer::onOptions(sender);

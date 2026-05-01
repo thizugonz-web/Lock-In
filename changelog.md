@@ -1,3 +1,6 @@
+# 1.0.3
+- Made a nottification when trying to click disabled button with lock in enabled.
+
 # 1.0.2
 - fixes
 
