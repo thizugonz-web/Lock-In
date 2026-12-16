@@ -152,8 +152,8 @@ class $modify(MyPauseLayer, PauseLayer) {
 };
 
 class $modify(MyPlayLayer, PlayLayer) {
-	bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-		if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+	bool init(GJGameLevel* level, bool dontCreateObjects) {
+		if (!PlayLayer::init(level, dontCreateObjects)) return false;
 		if (!Mod::get()->getSettingValue<bool>("mod-on") && Mod::get()->getSettingValue<bool>("auto-enable")) {
 			Mod::get()->setSettingValue<bool>("mod-on", true);
 		}
